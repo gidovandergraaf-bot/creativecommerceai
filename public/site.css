@@ -1,0 +1,29 @@
+/* Runtime replacement styles (Framer's runtime used to apply these via JS) */
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* text-roll hover: default text slides out, hover text slides in */
+[data-framer-name="Text Default"], [data-framer-name="Text Hover"] {
+  transition: transform .45s cubic-bezier(0.44, 0, 0.56, 1);
+}
+.is-rolling [data-framer-name="Text Default"],
+.is-rolling [data-framer-name="Text Hover"] {
+  transform: translateY(calc(-1 * var(--roll, 0px))) !important;
+}
+[data-highlight="true"] { cursor: pointer; }
+[data-highlight="true"]:focus-visible { outline: none; }
+
+/* services rows: closed row dims on hover */
+.framer-8h4GU.framer-v-n16281 .framer-kmgbii, .framer-8h4GU.framer-v-i1wsrv .framer-kmgbii { transition: opacity .3s ease; }
+.framer-8h4GU.framer-v-n16281:hover .framer-kmgbii { opacity: .5; }
+
+/* project cards (hover variant) */
+.framer-uxMuV .framer-1cj1mlb { transition: opacity .4s cubic-bezier(0.44, 0, 0.56, 1); }
+.framer-uxMuV.hover .framer-1cj1mlb { opacity: 1 !important; }
+.framer-uxMuV .framer-jNM3J { transition: filter .4s cubic-bezier(0.44, 0, 0.56, 1); }
+.framer-uxMuV.hover .framer-jNM3J { filter: grayscale(1) blur(5px) !important; -webkit-filter: grayscale(1) blur(5px) !important; }
+.framer-uxMuV .framer-1yj5py9-container { transition: opacity .3s ease; }
+.framer-uxMuV.hover .framer-1yj5py9-container { opacity: 0 !important; }
+
+/* mobile menu open: lock page scroll */
+html.menu-open, html.menu-open body { overflow: hidden; }
