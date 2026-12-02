@@ -186,12 +186,15 @@
       // honeypot fields (hidden inputs bots fill in): pretend success, send nothing
       const trap = $$('input[tabindex="-1"]', form).some((i) => i.value);
       if (trap) { say('Thank you!'); return; }
-      const endpoint = (window.CC_CONFIG && window.CC_CONFIG.formEndpoint) || '';
-      if (!endpoint) { console.warn('[contact form] No formEndpoint set in /config.js'); say('Unavailable'); setTimeout(() => say(null), 3000); return; }
+      // Netlify Forms by default (form-encoded POST to the site itself); a custom JSON endpoint can override it in /config.js
+      const custom = (window.CC_CONFIG && window.CC_CONFIG.formEndpoint) || '';
       btn.disabled = true; say('Sending…');
       try {
-        const res = await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-          body: JSON.stringify({ Name: fd.get('Name'), Email: fd.get('Email'), Message: fd.get('Message') }) });
+        const res = custom
+          ? await fetch(custom, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+              body: JSON.stringify({ Name: fd.get('Name'), Email: fd.get('Email'), Message: fd.get('Message') }) })
+          : await fetch(form.getAttribute('action') || '/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+              body: new URLSearchParams(fd).toString() });
         if (!res.ok) throw new Error(res.status);
         form.reset(); say('Thank you!');
       } catch (err) { console.error(err); say('Try again'); }

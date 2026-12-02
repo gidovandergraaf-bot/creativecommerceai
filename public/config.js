@@ -1,5 +1,6 @@
-/* Site configuration. Set `formEndpoint` to your form service URL (Formspree, Web3Forms, Netlify Forms, your own API…).
-   The contact form POSTs JSON { Name, Email, Message } to it. Leave empty to disable sending (the form shows an error). */
+/* Site configuration.
+   The contact form uses Netlify Forms (submissions appear in Netlify → Forms and can be emailed to you).
+   To use another service instead, put its URL in `formEndpoint`; the form then POSTs JSON { Name, Email, Message } to it. */
 window.CC_CONFIG = {
   formEndpoint: '',
 };

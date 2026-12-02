@@ -104,6 +104,16 @@ def convert(text, page_out, src_name=''):
     text = re.sub(r' data-framer-hydrate-v2="[^"]*"', '', text)
     text = re.sub(r' data-framer-ssr-released-at="[^"]*"| data-framer-page-optimized-at="[^"]*"', '', text)
 
+    # --- Netlify Forms: declare the contact form so Netlify detects it at deploy time ----------
+    if '<form class="framer-zb8lor">' in text:
+        text = re.sub(r'<input type="text" name="[a-z]+" tabindex="-1"[^>]*>', '', text)  # Framer's decoy inputs → replaced by bot-field
+        text = text.replace(
+            '<form class="framer-zb8lor">',
+            '<form class="framer-zb8lor" name="contact" method="POST" action="/contact/" data-netlify="true" '
+            'data-netlify-honeypot="bot-field"><input type="hidden" name="form-name" value="contact">'
+            '<input type="text" name="bot-field" tabindex="-1" autocomplete="off" aria-hidden="true" '
+            'style="position:absolute;transform:scale(0)" data-1p-ignore="true" data-lpignore="true">', 1)
+
     # --- assets ----------------------------------------------------------------------
     def asset_repl(m):
         return '/assets/' + register(m.group(0))
